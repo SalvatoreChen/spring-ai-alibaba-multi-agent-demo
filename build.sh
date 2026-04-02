@@ -203,32 +203,37 @@ start_frontend_service() {
 check_port() {
     local port=$1
     local service_name=$2
-    if lsof -Pi :$port -sTCP:LISTEN -t >/dev/null 2>&1; then
-        log_warning "端口 $port 已被占用，$service_name 可能已经在运行"
-        return 1
-    fi
+#    if lsof -Pi :$port -sTCP:LISTEN -t >/dev/null 2>&1; then
+#        log_warning "端口 $port 已被占用，$service_name 可能已经在运行"
+#        return 1
+#    fi
     return 0
 }
 
 # 等待服务启动
 wait_for_service() {
+#    local port=$1
+#    local service_name=$2
+#    local max_attempts=30
+#    local attempt=0
+#
+#    log_info "等待 $service_name 启动..."
+#    while [ $attempt -lt $max_attempts ]; do
+#        if lsof -Pi :$port -sTCP:LISTEN -t >/dev/null 2>&1; then
+#            log_success "$service_name 已启动 (端口: $port)"
+#            return 0
+#        fi
+#        sleep 2
+#        attempt=$((attempt + 1))
+#    done
+#
+#    log_error "$service_name 启动超时"
+#    return 1
     local port=$1
     local service_name=$2
-    local max_attempts=30
-    local attempt=0
-    
-    log_info "等待 $service_name 启动..."
-    while [ $attempt -lt $max_attempts ]; do
-        if lsof -Pi :$port -sTCP:LISTEN -t >/dev/null 2>&1; then
-            log_success "$service_name 已启动 (端口: $port)"
-            return 0
-        fi
-        sleep 2
-        attempt=$((attempt + 1))
-    done
-    
-    log_error "$service_name 启动超时"
-    return 1
+    log_info "正在等待 $service_name 启动 (Windows 环境跳过端口检测)..."
+    sleep 10  # 强制等待 10 秒，给 Java 程序启动时间
+    return 0   # 直接返回成功
 }
 
 # 构建Maven项目
@@ -302,7 +307,7 @@ main() {
     # 检查必要的命令
     check_command "mvn"
     check_command "java"
-    check_command "lsof"
+#    check_command "lsof"
     check_command "npm"
     check_command "node"
     

@@ -2,7 +2,7 @@ services:
   mysql:
     container_name: cloud-mysql
     restart: always
-    image: docker.1ms.run/mysql:8.0.35
+    image: mysql:8.0.35
     user: "${UID}:${GID}"
     env_file:
       - .env
@@ -45,7 +45,7 @@ services:
   redis:
     container_name: cloud-redis
     restart: always
-    image: docker.1ms.run/redis:7.2-alpine
+    image: redis:7.2-alpine
     user: "${UID}:${GID}"
     env_file:
       - .env

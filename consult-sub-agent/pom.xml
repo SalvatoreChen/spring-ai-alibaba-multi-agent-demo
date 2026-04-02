@@ -180,6 +180,58 @@
         </dependency>
 
 
+        <!-- 引入spring ai alibaba agent nacos代理模块 -->
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-agent-nacos</artifactId>
+            <version>${spring-ai-alibaba.version}</version>
+        </dependency>
+
+        <!-- 引入可观测模块 -->
+
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-autoconfigure-arms-observation</artifactId>
+            <version>${spring-ai-alibaba.version}</version>
+        </dependency>
+
+
+        <!-- 用于实现各种 OTel 相关组件，如 Tracer、Exporter 的自动装载 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- 用于将 micrometer 产生的指标数据对接到 otlp 格式 -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-otlp</artifactId>
+        </dependency>
+
+        <!-- 用于将 micrometer 底层的链路追踪 tracer 替换为 OTel tracer -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-tracing-bridge-otel</artifactId>
+        </dependency>
+
+        <!-- 用于将 OTel tracer 产生的 span 按照 otlp 协议进行上报 -->
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-exporter-otlp</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-autoconfigure-model-tool</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-studio</artifactId>
+            <version>1.1.2.1</version>
+        </dependency>
+
     </dependencies>
 
     <build>

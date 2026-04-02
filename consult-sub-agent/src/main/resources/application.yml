@@ -46,6 +46,8 @@ spring:
         rerank-top-n: ${DASHSCOPE_RERANK_TOP_N:2}
         rerank-min-score: ${DASHSCOPE_RERANK_MIN_SCORE:0}
     alibaba:
+      studio:
+        enabled: true
       agent:
         proxy:
           nacos:
@@ -78,6 +80,7 @@ spring:
           server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
           username: ${NACOS_USERNAME:nacos}
           password: ${NACOS_PASSWORD:nacos}
+          namespace: ${NACOS_NAMESPACE:public}
           discovery:
             enabled: false
         server:

@@ -30,9 +30,9 @@ public class ConsultSubAgentApplication
         SpringApplication.run(ConsultSubAgentApplication.class, args);
     }
 
-    // 接入Arms Java探针时需开启,否则关闭
-//    @Bean
-//    public OpenTelemetry openTelemetry() {
-//        return GlobalOpenTelemetry.get();
-//    }
+//     接入Arms Java探针时需开启,否则关闭
+    @Bean
+    public OpenTelemetry openTelemetry() {
+        return GlobalOpenTelemetry.get();
+    }
 }
